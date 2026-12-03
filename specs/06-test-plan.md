@@ -1,40 +1,34 @@
 # Plan de pruebas
 
-Ejecutar en teléfono o emulador. Estado inicial Pendiente. No completar resultado/evidencia sin observación real.
+Ejecutado sobre el APK release (`0.1.0+1`) instalado en `Medium Phone API 37.0` (`emulator-5554`), con `firestore.rules` desplegadas en el proyecto Firebase `senal-vial`, además de pruebas unitarias/widget en `test/senal_vial_test.dart`.
 
 | ID | Escenario | Resultado esperado | Estado | Evidencia |
 |---|---|---|---|---|
-| TC-01 | Login válido | Sesión activa e inicio técnico. | Pendiente | — |
-| TC-02 | Contraseña incorrecta | Error; no entra. | Pendiente | — |
-| TC-03 | Abrir sin sesión | Login o bloqueo de vista privada. | Aprobado | Release instalado; muestra login sin sesión en Medium Phone API 37.0. |
-| TC-04 | Consultar señaléticas | Documentos reales de Firestore. | Pendiente | — |
-| TC-05 | QR registrado | Abre ficha correcta. | Pendiente | — |
-| TC-06 | QR desconocido | Mensaje y opción para reintentar. | Pendiente | — |
-| TC-07 | Denegar cámara | Mensaje y recuperación sin bloqueo. | Pendiente | — |
-| TC-08 | Capturar foto | Imagen real en vista previa temporal; no se guarda en la nube. | Pendiente | — |
-| TC-09 | Guardar inspección | Documento en Firestore y estado actualizado en la señalética. | Pendiente | — |
-| TC-10 | Consultar historial | Inspecciones propias, recientes primero. | Pendiente | — |
-| TC-11 | Fallo de red al guardar | Error real; no informa éxito. | Pendiente | — |
-| TC-12 | Instalar APK release | Instala e inicia flujo principal. | Aprobado | Instalado e iniciado en Medium Phone API 37.0 (`emulator-5554`); muestra login. |
-| TC-13 | Enviar campos vacíos | Bloquea y señala campos requeridos. | Aprobado | Login y registro: los mensajes aparecen bajo su campo tras corregir claves estables. |
-| TC-14 | Pulsar guardar varias veces | Se crea una inspección. | Pendiente | — |
-| TC-15 | Cerrar formulario con foto | La vista previa desaparece y no se crea archivo remoto. | Pendiente | — |
-| TC-16 | Crear señalética con datos válidos | Se guarda en `senales_viales` con el UID del técnico y aparece en la lista. | Pendiente | — |
-| TC-17 | Cerrar sesión | Firebase Authentication cierra la sesión y la app vuelve al login. | Pendiente | — |
+| TC-01 | Login válido / registro técnico | Sesión activa e inicio técnico. | Aprobado | Cuenta de prueba creada/autenticada en Firebase Auth; abrió listado (`TC-04-listado-firestore.png`). |
+| TC-02 | Contraseña incorrecta | Error; no entra. | Aprobado | Mostró `Correo o contraseña incorrectos.` (`TC-02-login-error.png`). |
+| TC-03 | Abrir sin sesión | Login o bloqueo de vista privada. | Aprobado | Release instalado muestra pantalla de login sin sesión en Medium Phone API 37.0. |
+| TC-04 | Consultar señaléticas | Documentos reales de Firestore. | Aprobado | Listado en tiempo real desde `senales_viales` con 3 señales (`TC-04-listado-firestore.png`). |
+| TC-05 | QR registrado | Abre ficha correcta. | Pendiente | Visor de cámara QR operativo (`QR-visor-camara.png`); pendiente lectura de un QR impreso/físico. |
+| TC-06 | QR desconocido | Mensaje y opción para reintentar. | Pendiente | Visor de cámara QR operativo (`QR-visor-camara.png`); pendiente lectura de un QR desconocido físico. |
+| TC-07 | Denegar cámara | Mensaje y recuperación sin bloqueo. | Aprobado | Al rechazar permiso mostró `No se pudo abrir la cámara. Revisa el permiso de cámara en Ajustes.` (`TC-07-permiso-camara-denegado.png`). |
+| TC-08 | Capturar foto | Imagen real en vista previa temporal; no se guarda en la nube. | Aprobado | Permiso concedido; cámara del emulador capturó imagen y mostró vista previa temporal (`TC-08-vista-previa-foto.png`). |
+| TC-09 | Guardar inspección | Documento en Firestore y estado actualizado en la señalética. | Aprobado | Transacción creó documento en `inspecciones` y actualizó estado de `Regular` a `Bueno` (`TC-09-10-inspeccion-historial.png`). |
+| TC-10 | Consultar historial | Inspecciones propias, recientes primero. | Aprobado | Ficha muestra historial guardado con fecha, estado, observación y recomendación (`TC-09-10-inspeccion-historial.png`). |
+| TC-11 | Fallo de red al guardar | Error real; no informa éxito. | Aprobado | Con Wi-Fi y datos desactivados, falló con `UNAVAILABLE: Unable to resolve host firestore.googleapis.com` (`TC-11-error-sin-red.png`). |
+| TC-12 | Instalar APK release | Instala e inicia flujo principal. | Aprobado | Instalado e iniciado en `Medium Phone API 37.0` (`emulator-5554`). |
+| TC-13 | Enviar campos vacíos | Bloquea y señala campos requeridos. | Aprobado | Login y registro validan campos requeridos (`TC-13-release-validacion.png` y `test/senal_vial_test.dart`). |
+| TC-14 | Pulsar guardar varias veces | Se crea una inspección. | Pendiente | En código `_saving` deshabilita el botón al guardar; pendiente observación en vivo de doble pulsación rápida. |
+| TC-15 | Cerrar formulario con foto | La vista previa desaparece y no se crea archivo remoto. | Aprobado | Al reabrir `Nueva inspección` después de guardar no queda foto retenida (`TC-15-sin-foto-retenida.png`). |
+| TC-16 | Crear señalética con datos válidos | Se guarda en `senales_viales` con el UID del técnico y aparece en la lista. | Aprobado | Tres señaléticas guardadas tras desplegar `firestore.rules` vigentes (`TC-16-crear-senal.png`, `TC-04-listado-firestore.png`). |
+| TC-17 | Cerrar sesión | Firebase Authentication cierra la sesión y la app vuelve al login. | Aprobado | Al pulsar cerrar sesión retornó a `AuthPage` (`TC-17-cerrar-sesion.png`). |
 
-Por ejecución, anotar fecha, versión/commit, dispositivo, pasos, resultado y nombre de evidencia en docs/evidencias. Si falla, registrar el defecto y repetir tras corregirlo.
+## Registro de ejecuciones observadas
 
-Ejecución del 2026-12-03: se retiró la instalación debug del emulador (la firma no permitía actualizarla), se instaló el APK release firmado y se abrió en Medium Phone API 37.0 (`emulator-5554`). Sin iniciar sesión se muestra la pantalla de acceso (TC-03). Se probaron los formularios de login y registro con campos vacíos; la app bloquea el envío y muestra el mensaje de cada campo bajo el control correspondiente (TC-12 y TC-13 Aprobados). Los flujos que requieren sesión, cámara o datos de prueba siguen Pendientes.
+- **2026-12-03 (sesión 1)**: se retiró la instalación debug del emulador, se instaló el APK release firmado en `Medium Phone API 37.0` (`emulator-5554`) y se verificaron TC-03, TC-12 y TC-13 (`TC-13-release-validacion.png`).
+- **2026-12-03 (sesión 2)**: al probar creación de señalética se detectó `PERMISSION_DENIED` porque las reglas publicadas en Firebase correspondían a la versión previa; se desplegó `firestore.rules` mediante `firebase deploy --only firestore:rules --project senal-vial` y a continuación se probaron exitosamente TC-01, TC-02, TC-04, TC-07, TC-08, TC-09, TC-10, TC-11, TC-15, TC-16 y TC-17 con evidencias en `docs/evidencias/`, además de `flutter analyze` (sin incidencias) y `flutter test` (6/6 pruebas aprobadas).
 
-## Guion para probar los flujos
+## Guion para pruebas pendientes en dispositivo físico (TC-05, TC-06, TC-14)
 
-Haz estas pruebas en el emulador o teléfono. Usa una cuenta de prueba y datos inventados; no captures correos, contraseñas ni datos personales. Para cada caso, compara lo que ocurrió con el resultado esperado de la tabla y registra **Aprobado** o **Fallido**. Si no alcanzaste a ejecutar un caso, déjalo **Pendiente**.
-
-1. **Acceso:** inicia sesión con una cuenta válida (TC-01). Cierra la app y vuelve a abrirla sin cerrar sesión para comprobar el comportamiento de la sesión (TC-03). Cierra la sesión desde el botón de salida (TC-17). Vuelve a entrar con la contraseña equivocada y confirma que no avanza (TC-02).
-2. **Señalética y Firestore:** inicia sesión, crea una señal con un código nuevo, por ejemplo `PRUEBA-001`, completa los campos y guarda (TC-16). En Firebase Console, abre la colección `senales_viales` y confirma que existe el documento y que `creadoPor` corresponde a la cuenta de prueba. Regresa a la app y confirma que aparece en la lista (TC-04); abre su ficha.
-3. **QR:** desde el lector de la app, escanea un QR de la señal de prueba y confirma que abre la ficha correcta (TC-05). Escanea un código inexistente y confirma que muestra el mensaje de error y permite reintentar (TC-06). Si Android pregunta por la cámara, acepta para la prueba normal; para TC-07 deniega el permiso y confirma que la app muestra una explicación y deja recuperarse desde Ajustes.
-4. **Inspección:** en la ficha, inicia una inspección, selecciona un estado, escribe una observación y una recomendación. Si tomas una foto, comprueba que solo se ve en la vista previa; no se conserva después de salir del formulario (TC-08 y TC-15). Guarda una sola vez, confirma el resultado y revisa en Firebase Console el documento de `inspecciones` y el estado actualizado de la señal (TC-09). Abre el historial y confirma que la inspección aparece (TC-10).
-5. **Validaciones y fallos:** intenta guardar un formulario con campos obligatorios vacíos (TC-13), pulsa guardar dos veces seguidas con datos válidos solo en una prueba controlada (TC-14), y prueba un guardado sin conexión (TC-11), volviendo a activar la red después. No escribas “Aprobado” si no observaste el resultado esperado.
-6. **Release:** cuando exista el APK release, instálalo aparte del modo debug y repite los pasos principales (TC-12). Registra la versión y el dispositivo en `docs/evidencias/release.md`.
-
-Para cada prueba guarda una captura real si aporta evidencia, nómbrala con su ID (por ejemplo `TC-16-crear-senal.png`) y escribe el nombre de archivo en la columna Evidencia. No es necesario capturar pantallas de contraseñas o datos privados.
+1. Abrir el escáner QR (`Escanear QR`) frente a un código QR impreso con el ID de una señalética registrada (por ejemplo `fmrRVkueuGaXLMxK7Xch`) para verificar apertura directa de ficha (`TC-05`).
+2. Escanear un QR con texto inexistente para confirmar el mensaje de error y reintento (`TC-06`).
+3. En una inspección válida, pulsar rápidamente dos veces `Guardar inspección` y confirmar en Firestore que solo se registra un documento (`TC-14`).

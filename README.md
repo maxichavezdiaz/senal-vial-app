@@ -1,80 +1,90 @@
 # Señal Vial
 
-Aplicación Flutter para técnicos que registra y consulta señaléticas viales e inspecciones. Firebase Authentication gestiona las cuentas y Cloud Firestore almacena señaléticas e inspecciones.
+Aplicación Flutter Android para técnicos que registran y consultan señaléticas viales, las identifican mediante código QR y documentan inspecciones de conservación. Firebase Authentication gestiona el acceso y Cloud Firestore almacena señaléticas e inspecciones.
 
-## Funciones
+## Alcance implementado y exclusiones
 
-- Crear una cuenta e iniciar/cerrar sesión con Firebase Authentication.
-- Consultar, registrar e identificar señaléticas por QR.
-- Registrar el estado de conservación, observación y recomendación de una inspección.
-- Tomar una foto y verla como vista previa temporal en el formulario. La fotografía no se guarda al registrar la inspección.
-- Consultar el historial de inspecciones.
+- **Implementado**:
+  - Registro, inicio y cierre de sesión con Firebase Authentication (`AuthPage`, `_AuthGate`).
+  - Consulta en tiempo real de señaléticas propias desde Cloud Firestore (`senales_viales`) y ficha de detalle.
+  - Creación de señaléticas con validaciones controladas (`Preventiva`, `Reglamentaria`, `Informativa`; estado `Bueno`, `Regular`, `Malo`) y código QR resoluble.
+  - Escáner QR con cámara (`mobile_scanner`) y manejo de errores.
+  - Registro de inspecciones mediante transacción en Firestore (`inspecciones` + actualización coordinada del estado en `senales_viales`) con historial ordenado de más reciente a más antigua.
+  - Captura de fotografía opcional con cámara (`image_picker`) como vista previa temporal en pantalla.
+- **Excluido por alcance del curso**:
+  - Firebase Storage y almacenamiento remoto de fotografías (la foto solo se previsualiza localmente).
+  - Modo offline/sincronización, generación/descarga de QR dentro de la app y gestión de roles administrativos.
 
-La aplicación usa Firebase Authentication y Cloud Firestore. **No usa Firebase Storage.** Las reglas de acceso de Firestore están en `firestore.rules`; hay que publicarlas en el proyecto Firebase correcto antes de probar las escrituras.
+## Requisitos y tecnologías
 
-## Requisitos
+- Flutter 3.35.5 / Dart 3.9.2 (`pubspec.yaml`).
+- `firebase_core`, `firebase_auth`, `cloud_firestore`.
+- `mobile_scanner` (lectura QR), `image_picker` (captura de fotografía temporal).
+- `flutter_launcher_icons` (ícono Android generado desde `assets/icon/icon.png`).
+- Android Studio / Android SDK, emulador o dispositivo Android con cámara.
+- Proyecto Firebase `senal-vial`.
 
-- Flutter y Dart compatibles con `pubspec.yaml`.
-- Android Studio o Android SDK, un emulador o teléfono Android.
-- Visual Studio Code con las extensiones Flutter y Dart.
-- Acceso al proyecto Firebase `senal-vial`.
-- Firebase CLI y FlutterFire CLI si necesitas regenerar reglas o configuración.
+## Configurar Firebase y ejecutar
 
-## Configurar Firebase
+1. En Firebase Authentication, habilita el proveedor **Email/Password**.
+2. Comprueba que Cloud Firestore esté creado en el proyecto `senal-vial`.
+3. Si necesitas regenerar la configuración Android localmente, ejecuta `flutterfire configure --project=senal-vial --platforms=android` (app ID `cl.ceduc.senal_vial`).
+4. Conserva `lib/firebase_options.dart` y `android/app/google-services.json` únicamente en tu copia local (ignorados por Git).
+5. Despliega las reglas de Firestore desde la raíz:
 
-1. En Firebase Authentication, habilita el proveedor Email/Password.
-2. Comprueba que Cloud Firestore esté creado.
-3. Si debes regenerar la configuración Android, ejecuta `flutterfire configure --project=senal-vial --platforms=android` y selecciona la app cuyo identificador Android es `cl.ceduc.senal_vial`.
-4. Conserva `lib/firebase_options.dart` y `android/app/google-services.json` en tu copia local. No subas contraseñas, cuentas de servicio ni claves privadas.
-5. Para publicar las reglas de Firestore, inicia sesión con Firebase CLI, revisa el proyecto seleccionado y ejecuta `firebase deploy --only firestore:rules`.
+```powershell
+firebase deploy --only firestore:rules --project senal-vial
+```
 
-La colección `senales_viales` conserva las señales de la actividad anterior. La colección `inspecciones` guarda estado, observación, recomendación, fecha y técnico. La vista previa de una fotografía se pierde al cerrar el formulario.
-
-## Ejecutar
-
-Desde esta carpeta, en una terminal:
+6. Ejecuta las pruebas y la aplicación:
 
 ```powershell
 flutter pub get
+flutter analyze
+flutter test
 flutter run
 ```
 
-El punto de entrada está en `lib/main.dart`. Selecciona un emulador Android o conecta un teléfono con depuración USB.
+## Modelo Firestore y reglas de seguridad
 
-## APK release y AAB firmado
+- `senales_viales/{senaleticaId}`: `codigo`, `codigoQR`, `tipo`, `descripcion`, `ubicacion`, `estadoConservacion`, `creadoPor`, `fechaCreacion`, `activa`, `actualizadoEn` (opcional al actualizar estado).
+- `inspecciones/{inspeccionId}`: `senaleticaId`, `tecnicoUid`, `tecnicoEmail`, `fechaHora`, `estadoConservacion`, `observacion`, `recomendacion`.
+- `firestore.rules` exige usuario autenticado (`request.auth != null`), valida estrictamente los campos permitidos y restringe lectura y escritura al propietario (`creadoPor == request.auth.uid` / `tecnicoUid == request.auth.uid`), denegando el resto de rutas.
+- Permiso requerido en `AndroidManifest.xml`: `android.permission.CAMERA`.
 
-El keystore y `android/key.properties` son locales, están ignorados por Git y no deben subirse al repositorio público. La clave release ya fue creada en esta computadora. Haz una copia de seguridad segura antes de depender de ella para futuras actualizaciones.
+## APK release, AAB firmado y GitHub Release
 
-Con Firebase configurado localmente, genera los artefactos desde la raíz:
+El keystore local (`android/key.jks`) y `android/key.properties` están ignorados por Git y nunca deben subirse al repositorio. Ejemplo de configuración local de `android/key.properties` (valores ficticios):
+
+```properties
+storePassword=TU_STORE_PASSWORD
+keyPassword=TU_KEY_PASSWORD
+keyAlias=senal_vial_release
+storeFile=key.jks
+```
+
+Comandos de compilación desde la raíz:
 
 ```powershell
 flutter build apk --release
 flutter build appbundle --release
 ```
 
-Después verifica la firma del APK con `apksigner`, la firma del AAB con `jarsigner` e instala el APK release. Registra los resultados reales en `docs/evidencias/release.md`. Consulta `specs/08-release.md` para los pasos y rutas de salida.
+Salidas generadas y verificadas:
+- `build/app/outputs/flutter-apk/app-release.apk` (verificado con `apksigner`).
+- `build/app/outputs/bundle/release/app-release.aab` (verificado con `jarsigner`).
+- Repositorio y Releases: `https://github.com/maxichavezdiaz/senal-vial-app/releases` (etiqueta `v0.1.0`).
 
-## Tecnologías y carpetas
+## Estructura del proyecto
 
-- Flutter/Dart: interfaz y lógica móvil.
-- `firebase_core`, `firebase_auth`: inicialización y autenticación.
-- `cloud_firestore`: lectura y escritura de los datos.
-- `mobile_scanner`: lectura de códigos QR.
-- `image_picker`: captura de foto y vista previa local temporal.
-- `lib/app`: inicio, tema y protección de sesión.
-- `lib/features`: autenticación, señaléticas, QR e inspecciones.
-- `lib/data`: modelo y operaciones de Firestore.
-- `specs`: contexto, requisitos, arquitectura, modelo, pruebas, trazabilidad, release y plan de tareas.
-- `docs/evidencias`: instrucciones para registrar las pruebas reales.
+- `lib/app`: inicialización, tema institucional (`#173B63`, `#19B7A5`, `#F2A541`, `#EAF1F7`) y guardia de sesión.
+- `lib/features`: autenticación, inicio, señaléticas, escáner QR e inspecciones.
+- `lib/data`: modelo `SenalVial` y repositorio `SenalRepository`.
+- `test/`: pruebas unitarias y de widgets (`senal_vial_test.dart`).
+- `specs/`: artefactos SDD (`00-context.md` a `09-task-plan.md`).
+- `docs/`: evidencias reales (`docs/evidencias/`), guía de defensa (`docs/guia_defensa.md`) y fichas de hitos (`docs/fichas_hitos.md`).
+- `KIT_PUBLICACION_APP/` y `assets/store_listing/`: material gráfico completo de Google Play (ícono 512 × 512, feature graphic 1024 × 500, 7 capturas reales, 4 piezas promocionales, textos ASO, maqueta académica y reflexión).
 
-## Material gráfico y publicación
+## Privacidad y declaración de uso de IA
 
-El kit académico está en `KIT_PUBLICACION_APP/`. Incluye un ícono 512 × 512, una imagen destacada 1024 × 500, textos preliminares y plantillas. Las plantillas no son evidencia: reemplázalas por capturas reales de la aplicación. El APK y AAB release ya se generaron; antes de presentar la versión final todavía hay que instalar el APK y probar los flujos.
-
-## Pruebas y defensa
-
-Completa `specs/06-test-plan.md` solo con resultados observados. Guarda las capturas en `docs/evidencias/` y relaciónalas con su caso de prueba. Revisa `docs/guia_defensa.md`; el estudiante debe poder explicar y demostrar el código individualmente.
-
-## Privacidad y uso de IA
-
-El repositorio no debe contener `google-services.json`, `lib/firebase_options.dart`, keystores, `key.properties`, contraseñas, tokens ni cuentas de servicio. Codex apoyó la creación de la base, implementación y documentación; revisa cada archivo y declara el uso de IA según la pauta.
+El repositorio excluye `google-services.json`, `lib/firebase_options.dart`, keystores, `key.properties`, contraseñas y tokens. Se utilizaron herramientas de asistencia con IA (ChatGPT / Codex / Antigravity) para estructurar especificaciones SDD, código base, pruebas, análisis de errores y borradores del kit gráfico; todo el código, reglas, compilación y evidencias fueron revisados y probados por el estudiante.

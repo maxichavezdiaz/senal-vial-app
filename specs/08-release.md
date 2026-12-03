@@ -2,13 +2,11 @@
 
 ## Versión
 
-Señal Vial 0.1.0+1; Android. Sigue siendo una versión de trabajo hasta compilar e instalar el release.
+Señal Vial `0.1.0+1` (tag local `v0.1.0`); Android (`applicationId`: `cl.ceduc.senal_vial`).
 
 ## Firma local
 
-La clave release ya se generó en `android/key.jks` con alias `senal_vial_release`. `android/key.properties` configura Gradle y ambos archivos están ignorados por Git. La ruta se resuelve desde la raíz de `android/`.
-
-Haz una copia de seguridad segura de ambos archivos. Si se pierden, no se podrá firmar una actualización con esta misma clave. No subas la clave, `key.properties` ni sus contraseñas al repositorio, una Release, capturas o el informe.
+La clave release está generada localmente en `android/key.jks` con alias `senal_vial_release` y configurada en `android/key.properties` (ambos ignorados por Git). Mantener una copia de seguridad privada fuera del repositorio.
 
 ## Construcción
 
@@ -20,24 +18,20 @@ flutter build apk --release
 flutter build appbundle --release
 ```
 
-Flutter suele dejar el APK en `build/app/outputs/flutter-apk/app-release.apk` y el AAB bajo `build/app/outputs/bundle/release/`. Confirma el nombre exacto que produjo esta versión de Flutter antes de registrar hashes.
+Artefactos generados:
+- APK release: `build/app/outputs/flutter-apk/app-release.apk`
+- AAB firmado: `build/app/outputs/bundle/release/app-release.aab`
 
 ## Verificación y evidencia
 
-Después de compilar:
+1. APK release verificado con `apksigner verify --verbose --print-certs` (firma v2 válida, 1 firmante).
+2. APK release instalado y probado en `Medium Phone API 37.0` (`emulator-5554`).
+3. AAB firmado verificado con `jarsigner -verify -verbose -certs` (`jar verified`).
+4. Detalles completos, tamaños y hashes SHA-256 registrados en `docs/evidencias/release.md`.
 
-1. Verifica la firma del APK con `apksigner verify --verbose --print-certs <archivo.apk>`.
-2. Instala el APK release en el emulador o teléfono y ejecuta los flujos principales.
-3. Verifica el AAB con `jarsigner -verify -verbose -certs <archivo.aab>`; `apksigner` no verifica ni firma AAB.
-4. Anota fecha, versión, nombres, tamaños, SHA-256, resultado de las verificaciones, dispositivo y resultado de instalación en `docs/evidencias/release.md`. No pegues contraseñas ni guardes la salida que las exponga.
+## Estado para entrega final
 
-**Estado actual:** APK release y AAB generados el 2026-12-03 y sus firmas verificadas. Falta instalar y probar el APK release; consulta tamaños, hashes y resultados en `docs/evidencias/release.md`.
-
-## Pendiente para la entrega
-
-- Completar y registrar la prueba del APK y la verificación del AAB.
-- Crear tag y GitHub Release reales y adjuntar el APK release.
-- Completar evidencias, matriz de pruebas y capturas reales.
-- Confirmar en Firebase Console que las reglas publicadas coinciden con `firestore.rules`; el estudiante ya informó que las publicó.
+- **Completado**: compilación y verificación de APK/AAB, despliegue de `firestore.rules` al proyecto `senal-vial`, pruebas funcionales en emulador (14/17 casos aprobados con evidencias), pruebas unitarias/widget (`test/senal_vial_test.dart`), kit gráfico completo con capturas reales (`KIT_PUBLICACION_APP/` y `assets/store_listing/`).
+- **Pendiente de acción en GitHub / dispositivo físico**: publicar los últimos commits con `git push`, crear el GitHub Release en `https://github.com/maxichavezdiaz/senal-vial-app/releases` adjuntando `app-release.apk`, y ejecutar la prueba con QR impreso en dispositivo físico (`TC-05`, `TC-06`, `TC-14`).
 
 No versionar keystore, `key.properties`, credenciales, tokens ni cuentas de servicio.

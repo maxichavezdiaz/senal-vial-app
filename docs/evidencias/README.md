@@ -1,11 +1,20 @@
 # Evidencias reales
 
-Guarda capturas o videos de la aplicación ejecutándose en dispositivo o emulador. Mockups e imágenes generadas no sustituyen pruebas.
+Capturas obtenidas directamente desde el APK release (`0.1.0+1`) ejecutado en `Medium Phone API 37.0` (`emulator-5554`), usando únicamente cuentas y datos de prueba sin información personal sensible.
 
-Incluye evidencia de login correcto/incorrecto, lista Firestore, QR válido/desconocido, rechazo del permiso de cámara, vista previa local temporal, guardado de inspección e historial, acceso sin sesión e instalación del APK release. La aplicación no usa Firebase Storage ni guarda las fotografías.
+## Archivos de evidencia
 
-Oculta correos personales antes de compartir. Relaciona cada archivo con su ID en `specs/06-test-plan.md`.
+- `TC-02-login-error.png`: Error de credenciales inválidas al iniciar sesión.
+- `TC-04-listado-firestore.png`: Listado en tiempo real desde `senales_viales` en Cloud Firestore.
+- `TC-07-permiso-camara-denegado.png`: Mensaje informativo al rechazar permiso de cámara sin bloquear el formulario.
+- `TC-08-vista-previa-foto.png`: Captura con cámara y vista previa temporal en el formulario de inspección.
+- `TC-09-10-inspeccion-historial.png`: Guardado de inspección en Firestore, actualización de estado e historial visible.
+- `TC-11-error-sin-red.png`: Error real al intentar guardar una inspección sin conexión (`UNAVAILABLE`).
+- `TC-13-release-validacion.png`: Validación de campos vacíos en el formulario de registro.
+- `TC-15-sin-foto-retenida.png`: Reapertura del formulario confirmando que la foto no persiste ni se sube.
+- `TC-16-crear-senal.png`: Creación de señalética válida en Firestore.
+- `TC-17-cerrar-sesion.png`: Cierre de sesión y retorno automático a `AuthPage`.
+- `QR-visor-camara.png`: Visor de cámara del escáner QR activo.
+- `release.md`: Registro de compilación, tamaños, hashes SHA-256 y verificación de firma del APK y AAB.
 
-Si guardas evidencia de Firebase Console en el repositorio público, cubre el valor `creadoPor` (UID) y cualquier dato que identifique a una persona. La captura compartida para confirmar el proyecto no se copió al repositorio.
-
-Para el APK/AAB, registra los resultados y hashes en `docs/evidencias/release.md`. Esa ficha todavía está pendiente de completar después de una compilación real; no reemplaza los archivos APK/AAB ni las capturas.
+Relaciona cada captura con su caso de prueba en `specs/06-test-plan.md`.

@@ -1,13 +1,11 @@
-# Capturas reales pendientes
+# Capturas reales de la aplicación
 
-La pauta de entrega pide al menos seis capturas reales. Prepara siete para cubrir los flujos principales, en orientación vertical y con datos de prueba. Toma las imágenes directamente desde la app instalada y elimina notificaciones o datos personales. No reemplaces capturas por diseños de IA ni uses las plantillas promocionales como evidencia.
+Capturas tomadas directamente desde el APK release (`0.1.0+1`) ejecutado en el emulador `Medium Phone API 37.0` (`emulator-5554`), con cuenta y registros de prueba sin datos personales sensibles. Exportadas en PNG RGB de 24 bits sin canal alfa (`1080 × 2400 px`).
 
-1. Pantalla de inicio de sesión, sin mostrar tu correo ni contraseña.
-2. Listado de señaléticas con datos de prueba no personales.
-3. Formulario de creación de señalética con datos de ejemplo.
-4. Ficha de una señal abierta desde el listado.
-5. Escáner QR abierto o resultado al escanear un QR de prueba.
-6. Formulario de inspección con estado y observación de ejemplo; la foto es solo vista previa temporal.
-7. Historial de una señal con la inspección guardada.
-
-Google Play permite 2–8 capturas de teléfono en PNG/JPEG, de hasta 8 MB y con cada lado entre 320 y 3840 px. Para superficies de recomendación, Google sugiere cuatro capturas de al menos 1080 px en 9:16 o 16:9. Comprueba la ayuda oficial antes de publicación.
+1. `captura_01_login.png`: Pantalla de inicio de sesión (`AuthPage`).
+2. `captura_02_listado.png`: Listado de señaléticas en tiempo real desde Cloud Firestore (`SenalListPage`).
+3. `captura_03_crear_senal.png`: Formulario de creación de señalética (`CreateSenalPage`).
+4. `captura_04_ficha_senal.png`: Ficha de una señalética con su estado actualizado e historial (`SenalDetailPage`).
+5. `captura_05_escaner_qr.png`: Visor de cámara para escaneo QR (`QrScannerPage`).
+6. `captura_06_inspeccion.png`: Formulario de nueva inspección con estado, observación, recomendación y vista previa temporal de fotografía (`InspectionFormPage`).
+7. `captura_07_historial.png`: Confirmación de guardado e historial actualizado en la ficha.

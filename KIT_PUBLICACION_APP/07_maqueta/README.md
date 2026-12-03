@@ -1,5 +1,5 @@
 # Maqueta de ficha
 
-`maqueta_ficha.png` organiza ícono, nombre, descripción, imagen destacada y espacios para cuatro pantallas reales. Es una representación académica marcada como no publicada; no utiliza el logotipo ni el sello de Google Play y no muestra métricas o botones ficticios.
+`maqueta_ficha.png` (`1600 × 2350 px`, PNG RGB) organiza el ícono `512 × 512`, nombre, categoría sugerida, descripción breve, imagen destacada `1024 × 500` y las cuatro piezas promocionales (`1080 × 1920`) con capturas reales tomadas desde el APK release en ejecución.
 
-Antes de entregar, reemplaza los cuatro espacios vacíos con capturas reales o presenta la maqueta como borrador incompleto.
+La maqueta indica explícitamente que es una representación académica y no significa que la aplicación esté publicada ni aprobada por Google Play.

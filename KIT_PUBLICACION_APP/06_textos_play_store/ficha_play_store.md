@@ -1,8 +1,8 @@
 # Ficha comercial de Señal Vial
 
-Borrador académico. Describe el alcance actual y se debe revisar después de probar la app.
+Contenido ASO para la ficha académica de Google Play, verificado con el alcance real de la versión `0.1.0+1`.
 
-## Nombre
+## Nombre (10 / 30 caracteres)
 
 Señal Vial
 
@@ -10,16 +10,15 @@ Señal Vial
 
 Inspecciona y registra señaléticas en terreno.
 
-## Descripción breve
+## Descripción breve (73 / 80 caracteres)
 
 Registra señaléticas viales y documenta sus inspecciones de conservación.
 
-## Descripción completa
+## Descripción completa (777 / 4.000 caracteres)
 
 Señal Vial ayuda a técnicos a consultar señaléticas viales y registrar inspecciones de conservación desde Android.
 
 Con la aplicación puedes:
-
 - Crear y consultar señales con código, tipo, descripción, ubicación y estado.
 - Localizar una señal escaneando su código QR.
 - Registrar el estado, una observación y una recomendación técnica.
@@ -39,22 +38,24 @@ Centraliza las señaléticas, su identificación por QR y el historial de inspec
 
 ## Categoría sugerida
 
-Negocios. Es una propuesta académica por su uso profesional en terreno; confirmar la categoría final con el profesor y en Play Console.
+Negocios (propuesta académica por su uso técnico en terreno).
 
-## Términos temáticos
+## Cinco términos clave
 
-Señalética vial · inspección vial · conservación de señales · registro técnico · código QR vial.
+señalética vial · inspección vial · conservación de señales · registro técnico · código QR vial
 
-## Textos alternativos sugeridos
+## Privacidad y uso de permisos
+
+La aplicación solicita permiso de cámara (`android.permission.CAMERA`) únicamente para escanear códigos QR de señaléticas y capturar una fotografía opcional en el formulario de inspección. La fotografía permanece solo como vista previa temporal en pantalla y no se sube ni almacena en servidores remotos. La cuenta técnica (correo e identificador UID mediante Firebase Authentication) y los datos de señaléticas e inspecciones ingresados se almacenan en Cloud Firestore restringidos por reglas de acceso por usuario autenticado.
+
+## Textos alternativos sugeridos para las capturas
 
 - Ícono: Señal vial ámbar con signo de alerta sobre fondo azul oscuro.
-- Imagen destacada: Señal Vial para consultar señaléticas y registrar inspecciones.
+- Imagen destacada: Señal Vial para consultar señaléticas, leer QR y registrar inspecciones.
 - Captura 1: Pantalla de inicio de sesión.
-- Captura 2: Lista de señaléticas del técnico.
+- Captura 2: Lista de señaléticas del técnico desde Firestore.
 - Captura 3: Formulario de creación de señalética.
-- Captura 4: Ficha de una señal con estado y ubicación.
-- Captura 5: Escáner QR o resultado de una lectura de prueba.
-- Captura 6: Formulario de inspección con estado y observación.
-- Captura 7: Historial de inspecciones de la señal.
-
-No uses textos de capturas si no corresponden a pantallas reales de la versión probada.
+- Captura 4: Ficha de señalética con estado actualizado e historial.
+- Captura 5: Escáner QR activo con cámara del dispositivo.
+- Captura 6: Formulario de inspección con vista previa temporal de fotografía.
+- Captura 7: Confirmación de inspección guardada en historial.
