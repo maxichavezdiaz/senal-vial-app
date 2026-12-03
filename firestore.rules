@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function esPropietario(datos) {
+      return autenticado() && datos.creadoPor == request.auth.uid;
+    }
+
+    function senaleticaDelTecnico(senaleticaId) {
+      return exists(/databases/$(database)/documents/senales_viales/$(senaleticaId))
+        && get(/databases/$(database)/documents/senales_viales/$(senaleticaId)).data.creadoPor == request.auth.uid;
+    }
+
+    match /senales_viales/{senaleticaId} {
+      allow read: if esPropietario(resource.data);
+
+      allow create: if autenticado()
+        && request.resource.data.keys().hasAll([
+          'codigo', 'codigoQR', 'tipo', 'descripcion', 'ubicacion',
+          'estadoConservacion', 'creadoPor', 'fechaCreacion', 'activa'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'codigo', 'codigoQR', 'tipo', 'descripcion', 'ubicacion',
+          'estadoConservacion', 'creadoPor', 'fechaCreacion', 'activa'
+        ])
+        && request.resource.data.creadoPor == request.auth.uid
+        && request.resource.data.codigo is string
+        && request.resource.data.codigo.size() > 0
+        && request.resource.data.codigoQR is string
+        && request.resource.data.codigoQR == senaleticaId
+        && request.resource.data.tipo in ['Preventiva', 'Reglamentaria', 'Informativa']
+        && request.resource.data.descripcion is string
+        && request.resource.data.descripcion.size() > 0
+        && request.resource.data.ubicacion is string
+        && request.resource.data.ubicacion.size() > 0
+        && request.resource.data.estadoConservacion in ['Bueno', 'Regular', 'Malo']
+        && request.resource.data.fechaCreacion is timestamp
+        && request.resource.data.activa is bool;
+
+      allow update: if esPropietario(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['estadoConservacion', 'actualizadoEn'])
+        && request.resource.data.estadoConservacion in ['Bueno', 'Regular', 'Malo']
+        && request.resource.data.actualizadoEn is timestamp;
+
+      allow delete: if false;
+    }
+
+    match /inspecciones/{inspeccionId} {
+      allow read: if autenticado()
+        && resource.data.tecnicoUid == request.auth.uid
+        && senaleticaDelTecnico(resource.data.senaleticaId);
+
+      allow create: if autenticado()
+        && request.resource.data.keys().hasAll([
+          'senaleticaId', 'tecnicoUid', 'tecnicoEmail', 'fechaHora',
+          'estadoConservacion', 'observacion', 'recomendacion'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'senaleticaId', 'tecnicoUid', 'tecnicoEmail', 'fechaHora',
+          'estadoConservacion', 'observacion', 'recomendacion'
+        ])
+        && request.resource.data.tecnicoUid == request.auth.uid
+        && request.resource.data.senaleticaId is string
+        && senaleticaDelTecnico(request.resource.data.senaleticaId)
+        && request.resource.data.tecnicoEmail is string
+        && request.resource.data.fechaHora is timestamp
+        && request.resource.data.estadoConservacion in ['Bueno', 'Regular', 'Malo']
+        && request.resource.data.observacion is string
+        && request.resource.data.observacion.size() > 0
+        && request.resource.data.recomendacion is string;
+
+      allow update, delete: if false;
+    }
+
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}
