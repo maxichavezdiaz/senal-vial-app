@@ -65,8 +65,8 @@ Completa los campos personales (`Nombre del estudiante`, `Firma` y enlace final 
 ## FICHA HITO 5 – RELEASE Y DEFENSA (DÍA 12)
 
 - **URL del repositorio:** `https://github.com/maxichavezdiaz/senal-vial-app`
-- **Tag y GitHub Release:** Tag `v0.1.0` (subir commit final y crear Release en GitHub con `app-release.apk`).
-- **URL directa del APK en Release:** *(Pegar enlace tras publicar Release en GitHub)*
+- **Tag y GitHub Release:** Tag `v1.0.0` (`https://github.com/maxichavezdiaz/senal-vial-app/releases/tag/v1.0.0`).
+- **URL directa del APK en Release:** `https://github.com/maxichavezdiaz/senal-vial-app/releases/download/v1.0.0/app-release.apk`
 - **Ruta/nombre del AAB firmado entregado:** `build/app/outputs/bundle/release/app-release.aab` (54.009.772 bytes).
 - **Comando de compilación APK y resultado:** `flutter build apk --release` -> Exitoso (`66.106.706` bytes; SHA-256 `D4979E167EC279534C7D20D5313EE2FF1A732595D07505BEF861BFA413045934`).
 - **Comando de compilación AAB y resultado:** `flutter build appbundle --release` -> Exitoso (`54.009.772` bytes; SHA-256 `91648A7633061032D7806E6AD05EC69A9874D6ADE596BD4445505709CF62BA19`).
