@@ -6,7 +6,7 @@ Ejecutar en teléfono o emulador. Estado inicial Pendiente. No completar resulta
 |---|---|---|---|---|
 | TC-01 | Login válido | Sesión activa e inicio técnico. | Pendiente | — |
 | TC-02 | Contraseña incorrecta | Error; no entra. | Pendiente | — |
-| TC-03 | Abrir sin sesión | Login o bloqueo de vista privada. | Pendiente | — |
+| TC-03 | Abrir sin sesión | Login o bloqueo de vista privada. | Aprobado | Release instalado; muestra login sin sesión en Medium Phone API 37.0. |
 | TC-04 | Consultar señaléticas | Documentos reales de Firestore. | Pendiente | — |
 | TC-05 | QR registrado | Abre ficha correcta. | Pendiente | — |
 | TC-06 | QR desconocido | Mensaje y opción para reintentar. | Pendiente | — |
@@ -15,8 +15,8 @@ Ejecutar en teléfono o emulador. Estado inicial Pendiente. No completar resulta
 | TC-09 | Guardar inspección | Documento en Firestore y estado actualizado en la señalética. | Pendiente | — |
 | TC-10 | Consultar historial | Inspecciones propias, recientes primero. | Pendiente | — |
 | TC-11 | Fallo de red al guardar | Error real; no informa éxito. | Pendiente | — |
-| TC-12 | Instalar APK release | Instala e inicia flujo principal. | Pendiente | — |
-| TC-13 | Enviar campos vacíos | Bloquea y señala campos requeridos. | Pendiente | — |
+| TC-12 | Instalar APK release | Instala e inicia flujo principal. | Aprobado | Instalado e iniciado en Medium Phone API 37.0 (`emulator-5554`); muestra login. |
+| TC-13 | Enviar campos vacíos | Bloquea y señala campos requeridos. | Aprobado | Login y registro: los mensajes aparecen bajo su campo tras corregir claves estables. |
 | TC-14 | Pulsar guardar varias veces | Se crea una inspección. | Pendiente | — |
 | TC-15 | Cerrar formulario con foto | La vista previa desaparece y no se crea archivo remoto. | Pendiente | — |
 | TC-16 | Crear señalética con datos válidos | Se guarda en `senales_viales` con el UID del técnico y aparece en la lista. | Pendiente | — |
@@ -24,7 +24,7 @@ Ejecutar en teléfono o emulador. Estado inicial Pendiente. No completar resulta
 
 Por ejecución, anotar fecha, versión/commit, dispositivo, pasos, resultado y nombre de evidencia en docs/evidencias. Si falla, registrar el defecto y repetir tras corregirlo.
 
-Intento de instalación release del 2026-12-03: el APK fue rechazado en `emulator-5554` con `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, porque el emulador conserva la aplicación debug firmada con otra clave. No se desinstaló ni se modificó esa instalación. TC-12 sigue Pendiente hasta probar el release en un emulador limpio.
+Ejecución del 2026-12-03: se retiró la instalación debug del emulador (la firma no permitía actualizarla), se instaló el APK release firmado y se abrió en Medium Phone API 37.0 (`emulator-5554`). Sin iniciar sesión se muestra la pantalla de acceso (TC-03). Se probaron los formularios de login y registro con campos vacíos; la app bloquea el envío y muestra el mensaje de cada campo bajo el control correspondiente (TC-12 y TC-13 Aprobados). Los flujos que requieren sesión, cámara o datos de prueba siguen Pendientes.
 
 ## Guion para probar los flujos
 

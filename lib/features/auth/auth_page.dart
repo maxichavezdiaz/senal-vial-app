@@ -114,6 +114,7 @@ class _AuthPageState extends State<AuthPage> {
                   const SizedBox(height: 24),
                   if (_creatingAccount) ...[
                     TextFormField(
+                      key: const ValueKey('technicianNameField'),
                       controller: _nameController,
                       textCapitalization: TextCapitalization.words,
                       decoration: const InputDecoration(
@@ -126,6 +127,7 @@ class _AuthPageState extends State<AuthPage> {
                     const SizedBox(height: 14),
                   ],
                   TextFormField(
+                    key: const ValueKey('emailField'),
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: const InputDecoration(
@@ -135,6 +137,7 @@ class _AuthPageState extends State<AuthPage> {
                   ),
                   const SizedBox(height: 14),
                   TextFormField(
+                    key: const ValueKey('passwordField'),
                     controller: _passwordController,
                     obscureText: true,
                     decoration: const InputDecoration(labelText: 'Contraseña'),
