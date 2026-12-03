@@ -6,7 +6,7 @@ Completa los campos personales (`Nombre del estudiante`, `Firma` y enlace final 
 
 ## FICHA HITO 1 – ESPECIFICACIÓN (DÍAS 1–3)
 
-- **Nombre del estudiante:** Maximiliano Chávez Díaz *(confirmar nombre completo)*
+- **Nombre del estudiante:** Maximiliano Chávez Díaz
 - **URL del repositorio:** `https://github.com/maxichavezdiaz/senal-vial-app`
 - **Versión/commit evaluado:** `b424e00` (`Entrega inicial de Señal Vial y documentación`)
 - **Problema, usuario y objetivo de la solución:** Centralizar el catastro e inspección de señaléticas viales en terreno para técnicos autenticados, evitando registros dispersos en formularios manuales.
@@ -80,8 +80,8 @@ Completa los campos personales (`Nombre del estudiante`, `Firma` y enlace final 
 
 | Declaración | Registro |
 |---|---|
-| Nombre del estudiante | ____________________________________________ |
+| Nombre del estudiante | Maximiliano Chávez |
 | Herramientas de IA utilizadas | ChatGPT, Codex y Antigravity (apoyo en estructura SDD, código base, pruebas, depuración y material gráfico, revisado y validado en emulador). |
 | Recursos externos y licencias | Flutter SDK (BSD-3), paquetes pub.dev (`firebase_core`, `firebase_auth`, `cloud_firestore`, `mobile_scanner`, `image_picker`, `flutter_launcher_icons`), Material Icons. |
-| Firma | ____________________________________________ |
+| Firma | Maximiliano Chávez |
 | Fecha | 03-12-2026 |
